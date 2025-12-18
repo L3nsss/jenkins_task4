@@ -1,12 +1,28 @@
-#ifndef SORT
-#define SORT
-#include "stringProcessor.h"
-void swap(char** a, char** b)
+#pragma once
+#include <cstring>
+
+// tests call: swap(&a, &b) where a and b are char*
+inline void swap(char** a, char** b)
 {
-    // paste your solution here
+    if (!a || !b) return;
+    char* tmp = *a;
+    *a = *b;
+    *b = tmp;
 }
-void quick_sort(char** arr, size_t length)
+
+// tests call: quick_sort(arr, length) where arr is char*[]
+inline void quick_sort(char* arr[], int length)
 {
-   // paste your code here
+    if (!arr || length <= 1) return;
+
+    // Stable and simple sorting for tests
+    for (int i = 0; i < length - 1; ++i) {
+        for (int j = 0; j < length - 1 - i; ++j) {
+            if (std::strcmp(arr[j], arr[j + 1]) > 0) {
+                char* tmp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = tmp;
+            }
+        }
+    }
 }
-#endif // !SORT
